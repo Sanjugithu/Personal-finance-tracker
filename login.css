@@ -1,0 +1,58 @@
+/* login.css */
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #020617, #0f172a);
+  font-family: 'Inter', sans-serif;
+}
+
+.login-container {
+  width: 360px;
+  background: #020617;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  text-align: center;
+  color: #e5e7eb;
+}
+
+.login-container h2 {
+  margin-bottom: 20px;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+}
+
+.login-container button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  background: #22c55e;
+  color: #020617;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-container button:hover {
+  background: #16a34a;
+}
+
+#signup {
+  color: #60a5fa;
+  cursor: pointer;
+}
+#signup:hover {
+  text-decoration: underline;
+}

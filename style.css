@@ -1,0 +1,354 @@
+/* ================= GLOBAL ================= */
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+/* ================= TOP NAV ================= */
+.top-nav {
+  height: 60px;
+  background: #020617;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.top-nav {
+  position: relative;
+  z-index: 100;
+}
+
+/* ================= DASHBOARD LAYOUT ================= */
+.dashboard {
+  display: flex;
+  height: calc(100vh - 60px);
+  position: relative;
+  z-index: 1;
+}
+.view-section {
+  position: relative;
+  pointer-events: auto;
+}
+
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+  width: 70px;
+  background: #020617;
+  display: flex;
+  justify-content: center;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  margin: 15px 0;
+  cursor: pointer;
+  opacity: 0.6;
+  text-align: center;
+}
+
+.sidebar li.active,
+.sidebar li:hover {
+  opacity: 1;
+  color: #22c55e;
+  font-weight: bold;
+}
+
+/* ================= CONTENT ================= */
+.content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  position: relative;
+}
+
+
+/* ================= DASHBOARD GRID ================= */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(140px, auto);
+  gap: 20px;
+}
+
+.balance { grid-column: span 2; }
+.chart-card { grid-column: span 2; grid-row: span 2; }
+.history-card { grid-column: span 2; }
+.add-transaction { grid-row: span 2; }
+
+/* ================= CARDS ================= */
+.card {
+  background: linear-gradient(135deg, #ba9d2a, #ce7226);
+  border-radius: 15px;
+  padding: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* ================= ADD TRANSACTION ================= */
+.add-transaction input,
+.add-transaction select,
+.add-transaction button {
+  width: 100%;
+  margin: 8px 0;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+}
+
+.add-btn {
+  background: #22c55e;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ================= HISTORY ================= */
+#list {
+  list-style: none;
+  padding: 0;
+}
+
+.day-header {
+  margin-top: 14px;
+  padding: 6px 8px;
+  font-weight: bold;
+}
+
+/* ===== FIX HISTORY ALIGNMENT ===== */
+.day-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.day-item span {
+  flex: 1;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.plus { color: #22c55e; }
+.minus { color: #ef4444; }
+
+/* ================= DROPDOWNS ================= */
+.profile-dropdown,
+.menu-dropdown,
+.date-filter {
+  position: relative;
+}
+
+.profile-menu,
+.menu-list,
+.date-dropdown {
+  display: none;
+  position: absolute;
+  top: 30px;
+  right: 0;
+  background: #020617;
+  border-radius: 8px;
+  padding: 10px;
+  position: absolute;
+  z-index: 9999;
+}
+
+.profile-menu.show,
+.menu-list.show,
+.date-dropdown.show {
+  display: block;
+}
+
+.menu-list div,
+.date-dropdown div {
+  padding: 10px;
+  cursor: pointer;
+}
+
+.menu-list div:hover,
+.date-dropdown div:hover {
+  background: rgba(34,197,94,0.2);
+}
+
+/* ================= SETTINGS ================= */
+.settings-drawer {
+  position: fixed;
+  top: 60px;
+  right: -280px;
+  width: 260px;
+  height: calc(100vh - 60px);
+  background: #020617;
+  padding: 20px;
+  transition: right 0.3s ease;
+  z-index: 2000;
+}
+
+.settings-drawer.active {
+  right: 0;
+}
+
+/* ================= ILLUSTRATION ================= */
+.illustration-card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+/* ================= CALCULATOR ================= */
+.calculator {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 240px;
+  background: #020617;
+  padding: 15px;
+  border-radius: 12px;
+  display: none;
+  z-index: 999;
+}
+
+/* ================= LIGHT MODE ================= */
+body.light {
+  background: #f8fafc;
+  color: #020617;
+}
+
+body.light .top-nav,
+body.light .sidebar,
+body.light .card,
+body.light .settings-drawer,
+body.light .menu-list,
+body.light .profile-menu,
+body.light .date-dropdown {
+  background: linear-gradient(135deg, #fde68a, #fb923c);
+  color: #020617;
+}
+
+body.light .sidebar li {
+  color: #475569;
+}
+/* ===== FIX CALCULATOR LAYOUT ===== */
+
+
+.calculator .calc-buttons {
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.calculator button {
+  width: auto !important;
+  margin: 0 !important;
+}
+/* ===== FIX MENU ITEM WRAPPING ===== */
+.menu-list div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.txn-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto auto;
+  align-items: center;
+  gap: 12px;              /* ⭐ THIS adds spacing */
+  padding: 6px 0;
+}
+
+.txn-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.txn-amount {
+  min-width: 90px;
+  text-align: right;
+  font-weight: 600;
+}
+
+.icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px;
+}
+/* ===== INSIGHTS ===== */
+#insightsList {
+  list-style: none;
+  padding: 0;
+}
+
+#insightsList li {
+  background: rgba(34, 197, 94, 0.1);
+  border-left: 4px solid #22c55e;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.goal-card {
+  background: linear-gradient(135deg, #fde68a, #fb923c);
+  border-radius: 14px;
+  padding: 20px;
+  max-width: 400px;
+}
+
+.goal-amount {
+  margin: 8px 0;
+  font-weight: bold;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background: rgba(0,0,0,0.15);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #22c55e;
+  border-radius: 10px;
+}
+
+.goal-percent {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.addGoalBtn {
+  margin-top: 15px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #17c155;
+  font-weight: bold;
+  cursor: pointer;
+}

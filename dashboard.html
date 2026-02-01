@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Personal Finance Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body >
+
+<header class="top-nav">
+  <div class="logo">Personal Finance Tracker</div>
+
+  <div class="date-filter">
+    <span id="currentDate">Today ▾</span>
+    <div class="date-dropdown" id="dateDropdown">
+      <div data-type="today">Today</div>
+      <div data-type="yesterday">Yesterday</div>
+      <div data-type="month">This Month</div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE ICONS -->
+  <div class="nav-icons">
+
+    <i class="fa-solid fa-bell"></i>
+
+    <div class="profile-dropdown">
+      <i class="fa-solid fa-user" id="profileBtn"></i>
+      <div class="profile-menu" id="profileMenu">
+        <p id="userEmail"></p>
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </div>
+
+    <i class="fa-solid fa-gear" id="settingsBtn"></i>
+
+  </div>
+  <i class="fa-solid fa-calculator" id="calcBtn"></i>
+<div class="menu-dropdown">
+  <span id="menuBtn">☰ Menu ▾</span>
+
+  <div class="menu-list" id="menuList">
+    <div data-view="dashboard">📊 Dashboard</div>
+    <div data-view="goals">🎯 Savings Goals</div>
+    <div data-view="gallery">🖼️ Bills Gallery</div>
+    <div data-view="calculator">🧮 Calculator</div>
+    <div data-view="insights">📈 Insights</div>
+  </div>
+</div>
+
+</header>
+
+<div class="settings-drawer" id="settingsDrawer">
+  <h3>⚙️ Settings</h3>
+
+  <label>
+    Currency
+    <select id="currency">
+      <option value="₹">₹ INR</option>
+      <option value="$">$ USD</option>
+    </select>
+  </label>
+<br>
+  <label>
+    <input type="checkbox" id="darkToggle" />
+    Light Mode
+  </label><br>
+
+  <button id="closeSettings">Close</button>
+</div>
+
+
+
+
+<div class="dashboard">
+
+  <aside class="sidebar">
+    <ul>
+      <li class="active">Jan</li>
+      <li>Feb</li>
+      <li>Mar</li>
+      <li>Apr</li>
+      <li>May</li>
+      <li>Jun</li>
+      <li>Jul</li>
+      <li>Aug</li>
+      <li>Sep</li>
+      <li>Oct</li>
+      <li>Nov</li>
+      <li>Dec</li>
+    </ul>
+  </aside>
+
+  <main class="content">
+
+  <!-- DASHBOARD -->
+  <div id="view-dashboard" class="view-section dashboard-grid">
+
+    <h2 id="monthTitle">January Overview</h2>
+
+    <div class="card add-transaction">
+      <form id="form">
+        <h3>Add Transaction</h3>
+
+        <input id="text" placeholder="Description" required />
+        <input id="amount" placeholder="+ income / - expense" required />
+
+        <select id="category">
+          <option>Salary</option>
+          <option>Food</option>
+          <option>Shopping</option>
+          <option>Travel</option>
+          <option>Bills</option>
+        </select>
+
+        <input type="date" id="date" required />
+
+        <label class="bill-upload">
+          📷 Add Bill
+          <input type="file" id="billImage" accept="image/*" capture hidden />
+        </label>
+
+        <button type="submit" class="add-btn">Add</button>
+      </form>
+    </div>
+
+    <div class="card balance">
+      <h3>Available Balance</h3>
+      <p id="balance">₹0</p>
+    </div>
+
+    <div class="card">
+      <h3>Income</h3>
+      <p id="income">₹0</p>
+    </div>
+
+    <div class="card">
+      <h3>Expense</h3>
+      <p id="expense">₹0</p>
+    </div>
+
+    <div class="card">
+      <h3>Savings</h3>
+      <p id="savings">₹0</p>
+    </div>
+
+    <div class="card chart-card">
+      <h3>Expense by Category</h3>
+      <canvas id="expenseChart"></canvas>
+    </div>
+
+    <div class="card history-card">
+      <h3>Recent Transactions</h3>
+      <ul id="list"></ul>
+      <p id="emptyMsg">No transactions yet</p>
+    </div>
+
+    <div class="card illustration-card">
+      <img src="https://www.shutterstock.com/image-vector/regularly-keep-track-your-expenses-260nw-2274231043.jpg"/>
+      
+    </div>
+
+  </div>
+
+  <!-- GALLERY -->
+  <div id="view-gallery" class="view-section" hidden>
+    <h2>Bills Gallery</h2>
+    <div id="galleryGrid"></div>
+  </div>
+
+  <!-- GOALS -->
+  <div id="view-goals" class="view-section" hidden>
+  <h2>Savings Goals</h2>
+
+  <!-- THIS BUTTON WAS MISSING -->
+  <button id="addGoalBtn" type="button">+ Add Goal</button>
+
+  <!-- FORM (hidden by default) -->
+  <form id="goalForm" hidden>
+    <input id="goalName" placeholder="Goal name" required />
+    <input id="goalTarget" type="number" placeholder="Target amount" required />
+    <button type="submit">Save Goal</button>
+  </form>
+
+  <div id="goalsList"></div>
+</div>
+
+
+
+
+  <!-- CALCULATOR -->
+  <!-- CALCULATOR VIEW -->
+<div id="view-calculator" class="view-section" hidden>
+  <h2>Calculator</h2>
+
+  <input id="menuCalcInput" placeholder="Enter expression" />
+  <button id="menuCalcBtn">Calculate</button>
+
+  <p id="menuCalcResult"></p>
+  <button id="menuUseResult">Use Result</button>
+</div>
+
+
+  <!-- INSIGHTS -->
+  <div id="view-insights" class="view-section" hidden>
+  <h2>Spending Insights</h2>
+  <ul id="insightsList"></ul>
+</div>
+
+
+</main>
+
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="js/dashboard.js"></script>
+<!-- Calculator Modal -->
+<div class="calculator" id="calculator">
+  <input type="text" id="calcDisplay" readonly />
+
+  <div class="calc-buttons">
+    <button>7</button><button>8</button><button>9</button><button>/</button>
+    <button>4</button><button>5</button><button>6</button><button>*</button>
+    <button>1</button><button>2</button><button>3</button><button>-</button>
+    <button>0</button><button>.</button><button>=</button><button>+</button>
+  </div>
+
+  <button class="use-result" id="useCalcResult">Use Result</button>
+</div>
+
+</body>
+
+</html>
